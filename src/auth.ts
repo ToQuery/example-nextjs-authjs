@@ -21,6 +21,7 @@ import {
 } from '@/db/schema';
 import { cookies } from 'next/headers';
 import Passkey from 'next-auth/providers/passkey';
+import { QrcodeProvider } from './providers/qrcode';
 
 class InvalidCredentialsError extends AuthError {
   code = 'invalid-credentials';
@@ -42,6 +43,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     authenticatorsTable: authenticators,
   }),
   providers: [
+    QrcodeProvider,
     Passkey({
       enableConditionalUI: true,
       getRelayingParty: () => ({

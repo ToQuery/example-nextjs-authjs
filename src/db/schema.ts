@@ -105,5 +105,24 @@ export const authenticators = sqliteTable(
   }),
 );
 
+export const qrcodeLogin = sqliteTable('qrcode_login', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  qrcodeId: text('qrcode_id').notNull().unique(),
+  status: text('status').notNull().default('pending'),
+  userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  expires: integer('expires').notNull(),
+  createdAt: text('created_at')
+    .default(sql`(CURRENT_TIMESTAMP)`)
+    .notNull(),
+});
+
+export const qrcodeLoginRelations = relations(qrcodeLogin, ({ one }) => ({
+  user: one(users, { fields: [qrcodeLogin.userId], references: [users.id] }),
+}));
+
 export type InsertAccounts = typeof accounts.$inferInsert;
 export type SelectAccounts = typeof accounts.$inferSelect;
+export type InsertQrcodeLogin = typeof qrcodeLogin.$inferInsert;
+export type SelectQrcodeLogin = typeof qrcodeLogin.$inferSelect;

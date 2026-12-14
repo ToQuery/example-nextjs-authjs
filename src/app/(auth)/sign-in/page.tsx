@@ -6,6 +6,8 @@ import { auth } from '@/auth';
 import type { Metadata } from 'next';
 import { WebAuthnLogin } from '@/components/WebAuthnButton';
 import RadialGradient from '@/components/ui/radial-gradient';
+import { Button } from '@/components/ui/button';
+import React from 'react';
 
 export const metadata: Metadata = {
   title: 'Login',
@@ -44,6 +46,11 @@ export default async function SignIn(props: {
             <span className='bg-neutral-100 px-4 dark:bg-neutral-900'>Or</span>
           </div>
         </div>
+        <Link href='/qrcode-login'>
+          <Button className='w-full' variant='outline'>
+            扫码登录
+          </Button>
+        </Link>
         <WebAuthnLogin />
 
         <GithubSignIn />

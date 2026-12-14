@@ -1,8 +1,14 @@
 import { drizzle } from 'drizzle-orm/libsql';
 import { createClient } from '@libsql/client';
 import * as schema from './schema';
+const id = new Date().toString();
+console.debug('process.env id = ' + id, process.env.TURSO_DATABASE_URL);
 
 if (!process.env.TURSO_DATABASE_URL) {
+  console.error(
+    '[error] process.env id = ' + id,
+    process.env.TURSO_DATABASE_URL,
+  );
   throw new Error('TURSO_DATABASE_URL is not defined');
 }
 

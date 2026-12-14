@@ -2,7 +2,6 @@
 
 import { signIn } from '@/auth';
 import { redirect } from 'next/navigation';
-import { OAuthAccountNotLinked } from '@auth/core/errors';
 import { deleteUserAccount } from '@/db/query/User';
 import { revalidatePath } from 'next/cache';
 
@@ -12,7 +11,7 @@ export async function oAuthLogin(provider: string) {
     await signIn(provider);
   } catch (error) {
     console.log('Error------', error);
-    if (error instanceof OAuthAccountNotLinked) {
+    if (error) {
       redirect('/error?error=OAuthAccountNotLinked');
     } else {
       throw error;

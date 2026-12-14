@@ -43,6 +43,13 @@
       "when": 1718952389590,
       "tag": "0005_equal_havok",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1742040585169,
+      "tag": "0006_left_kabuki",
+      "breakpoints": true
     }
   ]
 }
